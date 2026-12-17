@@ -1,0 +1,29 @@
+
+Unity Remote 5 is a free application that helps test Unity games on a mobile device without building and deploying it.
+
+It streams the game view to your mobile device, and calculates and returns touch and gyro inputs to the player.
+
+The Pixel phones at St Leonards are already set up with Unity Remote 5 and ready for testing.
+
+Setting up Unity Remote 5 requires the following steps:
+1. Go to the Build Settings and switch the platform to Android or iOS depending on your target device
+
+2. Connect your mobile device to your computer via USB-C
+        - Trust the computer when prompted on your device
+
+3. Open Unity and go to Edit > Preferences > Unity Remote
+        - Set the Device to your connected mobile device or Any [Android/iOS] Device
+        - Set the Resolution in the game window to match the device
+
+4. Open Unity Remote 5 on your mobile device
+
+5. Enter Play mode in the Unity Editor
+        - You should see a message printed in the console that Unity Remote is connected
+        - The game should now be displayed on your connected mobile device via Unity Remote
+
+Troubleshooting tips:
+- Make sure the project build settings match your target device (Android or iOS)
+- Make sure your device is properly connected and recognized by your computer
+- For Android devices, make sure Developer Mode and USB Debugging are enabled and the computer is trusted
+- For iOS devices, make sure the device is trusted and the correct provisioning profile is used
+- Restart Unity and the Unity Remote app

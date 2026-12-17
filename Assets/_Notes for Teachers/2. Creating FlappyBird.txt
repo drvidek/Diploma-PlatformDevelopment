@@ -1,0 +1,170 @@
+
+This game may take up to 2 weeks.
+
+It lays a lot of important foundations and creates reusable scripts for our future games in this project.
+
+
+//// PART ONE - PROJECT SETUP ////
+Create a new, Universal 2D project in Unity.
+
+All our mobile games but one will be 2D and made within this project.
+
+Create a new folder and call it 'FlappyBird'. Rename the default scene to FlappyBird and move it into the FlappyBird folder.
+
+Create another folder called 'Shared' and inside it create a 'Scripts' folder.
+
+Go to the Build Profiles and switch the platform to Android (or iOS depending on your target device)
+- the Game window will now offer a variety of aspect ratios suitable for that target
+- setting to Android or iOS is required for Unity Remote connectivity (see the Unity Remote Setup note)
+
+Then go to Project Settings and, under Player, set Active Input Handling to 'Both', hit apply and save the scene
+- We are going to be using the new Input System for all inputs
+- We just need the old input system enabled for Unity Remote testing on PC
+
+When the editor is done restarting, we need some basic setup for mobile inputs (based on MobileInputs asset)
+- In Shared folder, create a 'InputActionAssets' folder, open it, and create an Input Action Map Asset and name it MobileInputs
+- Explain that our computers do not have touchscreens, so we need to factor that into input maps for development purposes
+- Add a Touch control scheme with the Touchscreen device, and a Developer control scheme with the Keyboard and Mouse devices
+- Select 'All Control Schemes', then create a new Action Map called 'Player'
+- Configure the two inputs 'Press' and 'Position' for both control schemes
+- Save the Input Action Map asset
+
+
+//// PART TWO - CORE GAMEPLAY ////
+Since Flappy Bird only needs one input (a tap), we can write a very simple input handler to read from the input map
+- Write the TouchInputManager script to handle touch and mouse input via the Input Action Map you just made
+
+Drag the TouchInputManager into the hierarchy to create a new object with it attached.
+- Assign the MobileInputs action map to the TouchInputManager component
+
+Now we'll write a simple FlappyPlayer script to control the bird's movement
+- Exclude all the collision, round management, and interface logic for now
+
+Create an empty game object in the scene, call it 'Player'
+- Add a Rigidbody2D component to the Player game object
+    - Freeze the X position and the Z rotation
+- Create a child object for the sprite and collider
+    - This is so we can safely scale this object without affecting any other player objects (good practice)
+    - Add a SpriteRenderer component and assign the Circle sprite, and add a CircleCollider2D component
+    - Set the x and y scale to 0.5
+- Attach the FlappyPlayer script to the parent Player game object
+- Connect the Jump method to the TouchInputManager's onTouch event
+- Position the player slightly to the left of the centre, to give them more time to react to pipes
+
+Demonstrate this working.
+
+Create a 2D Sprite Square, attach a BoxCollider2D, and position and scale it to act as the ground.
+
+Next we will write the pipe manager and pipe pair scripts.
+- Discuss how mobile games require more attention to optimisation and efficient object management
+- We can use something called 'object pooling' to efficiently reuse objects instead of creating and destroying all the time
+- We will implement a basic custom pooling system for the pipes to reuse just 4 instances
+- Write PipePair first, then write PipeManager, excluding the interfaces
+
+Drag the PipeManager into the hierarchy to create a new object with it attached.
+- Move the object offscreen to the right, beyond the camera view (e.g. an x position of 5)
+- Set the PipeSpawnRange and PipeSpawnDelay values as desired
+
+Create an empty game object in the scene, call it PipePair
+- Attach the Rigidbody2D component and PipePair script to this game object
+- Set the Rigidbody2D Gravity Scale to 0 and freeze the Y position and Z rotation
+- Create a child object for one of the pipes
+    - Add a SpriteRenderer component and assign the Square sprite, and add a BoxCollider2D component
+    - Set the y scale to 9
+    - Set the y position to 5.5
+- Duplicate this object and set the y position to -5.5 for the other pipe
+- Drag this object into the FlappyBird folder in the Project tab to create a prefab of the PipePair
+- Create an empty child object called ScoreZone and attach a BoxCollider2D component
+    - Set the collider to be a trigger
+    - Position and scale it to cover the space between the pipes where the player should score
+
+Delete the prefab instance from the scene, and assign the prefab asset to the PipeManager.
+
+Trying to play here, the pipes will get stuck against the ground. We can fix this using Physics Layers.
+- Click the layer dropdown at the top of the Inspector and choose "Add Layer..."
+    - Create a new 'Player' and 'Ground' layer on layers 6 and 7
+- In Project Settings, go to Physics 2D, then the Layer Collision Matrix
+    - Disable collisions between the 'Ground' layer and itself
+- Assign the player object to the 'Player' layer
+- Assign the ground object and all the objects in the prefab to the 'Ground' layer
+
+Play and demonstrate that now the pipes spawn and move across the screen, being recycled as they go.
+
+Now, we need to create a system that will trigger a game over when the player hits a pipe.
+
+
+//// PART THREE - ROUND MANAGEMENT ////
+This part introduces three new C# concepts - interfaces, properties, and singletons.
+- You will need to take this part more slowly.
+
+Discuss how now we need a way to control the state of the game round, and how game objects need to respond
+- We will approach this in two ways:
+    1. A convenient way for game objects to respond to stop and restart events (interfaces)
+    2. A central manager to control the round state (RoundManager)
+
+First, discuss how our game objects need to respond to changes in the round state
+- Some things need to stop, some things need to restart, some need both
+- But the needs of each 'stop' and 'restart' are very different
+- So classic inheritance and polymorphism isn't the best approach here
+- Go to the slides and cover Bob & Interfaces (7 slides total)
+
+Inside of Shared > Scripts, create a new 'Interfaces' folder.
+
+Create the two scripts IStop and IRestart. Implement the interfaces in FlappyPlayer and PipeManager.
+
+Now we'll write a script to act as a central source of whether gameplay/the 'round' is active
+- Create the RoundManager script inside Shared > Scripts
+- Ignore the singleton stuff for the moment!
+- First, discuss how we want to control who gets to read and write the 'round active' value
+    - Go to the slides and cover Properties (5 slides total, to the end)
+- Write the Start, NewGame, and EndGame methods for RoundManager
+
+Now discuss how, in order to interact with RoundManager, other scripts need a reference to it
+- We could manually assign a reference to RoundManager in each component?
+    - This is tedious and error-prone
+- We could use the .FindAnyObjectByType<>() function?
+    - This is repetitive and those functions are expensive
+- Instead, we want one globally accessible instance of the class... sounds like a Static value, right?
+
+Discuss the singleton pattern as a solution for having a globally accessible instance
+- Explain how the singleton ensures only one instance exists
+- Show how to implement the singleton in RoundManager using a static property and the Awake method
+- Add the related RoundActive logic in the Player and PipeManager scripts
+
+Drag RoundManager into the hierarchy to create an instance in the scene.
+
+Demonstrate that now, when the player hits a pipe, the game ends and the round stops.
+
+Now we need GUI to enable the player to start a new round.
+
+
+//// PART FOUR - SCORE AND GUI ////
+This part will pair new techniques (properties and interfaces) with existing knowledge to create some final polish.
+
+Create the Canvas and the contained objects:
+- Drag the 'EventSystem' object into the Canvas so it is impossible for them to exist without each other
+- Scale with screen size, where x is less than y due to portrait orientation (e.g. 1080 by 1920)
+- Create the upper panel
+    - We won't use the 'Return' button just yet but create it anyway
+- Create the end game panel and set it to inactive initially
+    - Connect the Restart button to the RoundManager.NewGame function
+- Add two new scripts in the Shared > Scripts folder:
+    - the FrameRateCounter script (attach it to the FPS label)
+    - the UIManager script (attach to the canvas and assign to it as required)
+
+Finally, in Shared > Scripts, write the ScoreKeeper script together. Add it to the scene.
+- Write 'OnTriggerExit2D' in the player script to invoke the score event.
+- Add it to the scene, using the highscore key 'Flappy'
+- Connect the UIManager score methods to the ScoreKeeper UnityEvents
+- Connect the ScoreKeeper IncreaseScore method to the FlappyPlayer UnityEvent
+
+You should now have a complete working version of FlappyBird with round restarts and high-score tracking.
+
+Encourage the learners to spend some time tweaking the gameplay numbers to make the game feel really good to them:
+- player's jump height
+- player's gravity
+- pipe spawn rate
+- pipe vertical spawn range
+- pipe speed
+
+Before we finish, drag the Canvas into the Shared folder to create a prefab, as we will reuse it in all of our projects.
