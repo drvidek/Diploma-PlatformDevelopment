@@ -1,0 +1,103 @@
+
+This project may go across two lessons.
+
+    //// PART ONE: SCENE + SCRIPT SETUP ////
+Create a new scene in the Mobile Games project, call it 'SlashEm'. Make the camera size a bit bigger (e.g. 6)
+
+Add our Canvas prefab, and add empty game objects with the RoundManager and ScoreKeeper scripts attached.
+- Link them up like before... this is repetitive right?
+- There's a case to be made here for some kind of automation, or making a prefab which contains more than just the canvas
+    - It's bad practice to cluster too many responsibilities into a single prefab, especially mixing GUI and gameplay objects
+    - Either an editor tool, some kind of Awake behaviour, or another script layer in between might help simplify this setup process
+    - Have the learners consider what they might prefer and implement it in their own time
+
+We're going to be making a game where the player has to slash enemies before they reach the center of the screen.
+- We want there to be lots of enemies on screen for exciting gameplay
+- We're working with mobile hardware so we want to think about efficiency here
+
+Discuss how the 'Update' method is triggered by a Unity Message, and this is done on the C++ side of Unity
+- Every 'Update' message that has to be sent to your scene objects have significant overhead
+- This is why it's important to consider whether you really need an Update method for every object, or if you can consolidate logic elsewhere
+- Today, we will write one controller script to trigger all enemy behaviour from a single point, reducing dozens or more Update calls to just one
+
+Share the UML Diagram for the Enemy and EnemyController scripts
+- Give the learners 5-10 minutes to write class definitions based on them
+- Offer gentle tips and reminders about how to read the diagrams where required
+
+Fill the logic for Enemy first, then fill EnemyController.
+
+Create a 2D Sprite Capsule object, name it Enemy
+- Reduce the scale to 0.3 on all axes
+- Attach a Capsule Collider 2D component, increase the size to 1.2 by 2.2 for better collision detection
+- Attach the Enemy script
+- Define a new 'Enemy' layer and assign it to the Capsule object
+
+Drag the Enemy object into the SlashEm folder to create a prefab, and delete the prefab from the scene.
+
+Drag the EnemyController script into the scene, and assign the Enemy prefab to it.
+
+Play the game and let it run for a while. Demonstrate how the frame rate stays extremely high despite the increasing number of objects in the scene.
+
+
+    //// PART TWO: READING INPUTS ////
+We're going to make this game compatible with multiple fingers
+- We'll use EnhancedTouch.Touch.activeTouches to track all current touches on the screen
+- We'll iterate through all active touches and respond to them accordingly
+- As a fallback, we'll check an Input Action asset for any touch input
+
+Write the ScreenInteractionController script together.
+- Write the constructors one at a time, and the matching code in Update
+- Mention that we can use conditional compiling to make sure legacy code only executes in Editor
+
+Now, any script can subscribe to interactions through the ScreenInteractionController, and read/track them as needed
+
+Share the UML Diagram for the Slash and SlashController scripts
+- Start them off with 'using Interaction = ScreenInteractionController.ScreenInteraction;' in both scripts
+- Give the learners 5-10 minutes to write class definitions based on the diagrams
+
+Create an empty game object in the scene for a Slash
+- Add the TrailRenderer component
+    - Assign the Default-Line material
+    - Set the time property to approx 0.25
+    - Adjust the trail's width and color as desired
+- Add the Slash script to the game object
+- Assign the TrailRenderer component to the Slash script's trail field
+    - We do this here to save the expense of a GetComponent call
+
+Drag the slash object into the SlashEm folder to create a prefab, and delete the slash object from the scene.
+
+Add the SlashController script to the scene and assign the Slash prefab to it. Assign the Slash Data values:
+- Min world distance approx 0.15
+- World radius approx 0.1
+- Hit mask should be 'Enemy'
+
+Add the ScreenInteractionController script to the scene.
+- Assign the input action asset to the ScreenInteractionController
+- Set the Touches Allowed to 10
+- Assign the SlashController dynamic ReadInteraction method to the OnInteraction event.
+
+
+    //// PART THREE: OBJECT POOLING ////
+Discuss how our game currently relies on creating and destroying lots of Enemy objects
+- As we discussed in FlappyBird, constantly creating and destroying objects is expensive
+- We should use Object Pooling here to manage our enemies better
+- We can use Unity's built-in Object Pooling system to manage our enemies efficiently
+
+Create the EnemyPool script together, and comment out or remove the 'Destroy' call in Enemy.
+
+Delete the EnemyController object from the scene and replace it with the EnemyPool.
+
+Demonstrate how our enemies are now managed by the EnemyPool instead of being destroyed and recreated each time.
+
+
+    //// PART FOUR: POLISH ////
+Challenge the learners to complete the game loop:
+- Killing an enemy should score a point
+    - How will we get enemies to notify the ScoreKeeper that they have been killed?
+- Enemies reaching the middle should either remove a life or end the game
+- The RoundManager and UI should be implemented
+
+If they finish this, they should try creating a new type of enemy which can randomly spawn alongside the other enemies
+- Inherit from Enemy class and override 'Move' to define different movement behaviour as it approaches the centre
+- Define an array of Enemy prefabs that EnemyPool can randomly spawn from
+    - Update the EnemyPool script to select a random prefab from this array when spawning new enemies

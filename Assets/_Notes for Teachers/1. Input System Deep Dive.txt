@@ -2,7 +2,7 @@
 This is a one-off project to help refresh existing knowledge of the Unity Input System and introduce new ways to use it.
 
 
-//// PART ONE: SETUP + PROJECT-WIDE INPUT ////
+    //// PART ONE: SETUP + PROJECT-WIDE INPUT ////
 Create a new, Universal 3D project.
 
 When it loads, demonstrate that all new Unity projects have the Input System package installed, and an input action asset ready to go.
@@ -18,7 +18,7 @@ Create the "ReadInputFromProjectWideAsset" script to demonstrate how to read inp
 In the scene, add a Plane, and a Capsule. Add a CharacterController to the capsule, then attach the script we just wrote. Demonstrate it working.
 
 
-//// PART TWO: CUSTOM INPUT ACTION ASSET + ACTION EVENTS ////
+    //// PART TWO: CUSTOM INPUT ACTION ASSET + ACTION EVENTS ////
 Discuss how using the default input action asset as a project-wide asset is very convenient for prototyping, but we should know how to make our own
 - Create a new Input Action Asset from the Create menu, name it 'InputMain', and open it
 
@@ -51,7 +51,7 @@ On the player object:
 Demonstrate that the player can now move, jump, and sprint using the new input system setup with event-driven input handling and a specific input action asset.
 
 
-//// PART THREE: PLAYER INPUT COMPONENT ////
+    //// PART THREE: PLAYER INPUT COMPONENT ////
 Discuss how using the Player Input component allows for more flexible input handling, especially for multiplayer setups or dynamic control scheme switching.
 - Create a new Player Input component on the player object.
 - Assign the InputMain asset to the Player Input component.

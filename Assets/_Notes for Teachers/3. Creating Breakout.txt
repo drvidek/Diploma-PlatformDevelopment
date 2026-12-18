@@ -3,7 +3,7 @@ This is a simple extension of the mobile concepts learned in the Flappy lesson.
 - We are introducing a position being touched on the screen, and reading more than one finger
 
 
-//// PART ONE: SCENE + SCRIPT SETUP ////
+    //// PART ONE: SCENE + SCRIPT SETUP ////
 Create a new scene in the Mobile Games project, call it 'Breakout'. Make the camera size a bit bigger (e.g. 6)
 
 Add our Canvas prefab, and add empty game objects with the RoundManager and ScoreKeeper scripts attached.
@@ -50,7 +50,7 @@ Connect the Ball's onScore event to the ScoreKeeper's IncreaseScore method.
 Our scene is all set up and ready for gameplay, but....
 
 
-//// PART TWO: READING INPUTS ////
+    //// PART TWO: READING INPUTS ////
 Now we need to extend our TouchInputManager script to read the position being touched on the screen.
 
 Extend the SingleTouchInputManager script as indicated in the Breakout example, to include reading the touch position and invoking the onTouch event.
@@ -90,7 +90,7 @@ Now, point out that we have no way to actually test this functionality in the ed
 Next week, we will be explorting a much more reliable way to interact with multiple fingers, via EnhancedTouch.
 
 
-//// PART FOUR: POLISH ////
+    //// PART THREE: POLISH ////
 Right now, though, the ball can get stuck moving nearly horizontally, which will make the game slower and much less fun.
 - We can write a method to apply a velocity correction to the ball, ensuring it doesn't get stuck moving horizontally.
 - Give the learners 15 minutes to try writing a 'ApplyVelocityCorrection' method for the Ball script

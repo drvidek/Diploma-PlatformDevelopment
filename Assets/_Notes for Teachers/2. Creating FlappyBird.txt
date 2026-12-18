@@ -4,7 +4,7 @@ This game may take up to 2 weeks.
 It lays a lot of important foundations and creates reusable scripts for our future games in this project.
 
 
-//// PART ONE - PROJECT SETUP ////
+    //// PART ONE - PROJECT SETUP ////
 Create a new, Universal 2D project in Unity, named 'Mobile Games' or something similar.
 - All our mobile games but one will be 2D and made within this project.
 
@@ -29,7 +29,7 @@ When the editor is done restarting, we need some basic setup for mobile inputs (
 - Save the Input Action Map asset
 
 
-//// PART TWO - CORE GAMEPLAY ////
+    //// PART TWO - CORE GAMEPLAY ////
 Since Flappy Bird only needs one input (a tap), we can write a very simple input handler to read from the input map
 - Write the TouchInputManager script to handle touch and mouse input via the Input Action Map you just made
 
@@ -92,7 +92,7 @@ Play and demonstrate that now the pipes spawn and move across the screen, being 
 Now, we need to create a system that will trigger a game over when the player hits a pipe.
 
 
-//// PART THREE - ROUND MANAGEMENT ////
+    //// PART THREE - ROUND MANAGEMENT ////
 This part introduces three new C# concepts - interfaces, properties, and singletons.
 - You will need to take this part more slowly.
 
@@ -137,7 +137,7 @@ Demonstrate that now, when the player hits a pipe, the game ends and the round s
 Now we need GUI to enable the player to start a new round.
 
 
-//// PART FOUR - SCORE AND GUI ////
+    //// PART FOUR - SCORE AND GUI ////
 This part will pair new techniques (properties and interfaces) with existing knowledge to create some final polish.
 
 Create the Canvas and the contained objects:
