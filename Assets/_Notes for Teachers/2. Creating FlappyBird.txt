@@ -144,7 +144,6 @@ Create the Canvas and the contained objects:
 - Drag the 'EventSystem' object into the Canvas so it is impossible for them to exist without each other
 - Scale with screen size, where x is less than y due to portrait orientation (e.g. 1080 by 1920)
 - Create the upper panel
-    - We won't use the 'Return' button just yet but create it anyway
 - Create the end game panel and set it to inactive initially
     - Connect the Restart button to the RoundManager.NewGame function
 - Add two new scripts in the Shared > Scripts folder:
