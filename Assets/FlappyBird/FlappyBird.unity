@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TouchInputManager
   inputActionMap: {fileID: -944628639613478452, guid: cc2ca12511c5444f380470708f41bdf3, type: 3}
-  onTouch:
+  onTap:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 893732032}

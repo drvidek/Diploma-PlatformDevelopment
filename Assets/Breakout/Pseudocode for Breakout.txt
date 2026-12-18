@@ -1,0 +1,37 @@
+Paddle : MonoBehaviour, IRestart
++ speed : float
++ MoveTowardsScreenPosition(Vector2) : void
+	Convert the incoming vector2 to world space
+	Call MoveTowards with the resulting world position
++ MoveTowards(Vector2) : void
+	Do nothing if the round is not active
+	Construct a new vector with the x touch position and the y paddle position
+	Move towards that x value
++ Restart() : void
+	Reset the paddle position to the center of the screen on the x-axis
+
+Ball : MonoBehaviour, IStop, IRestart
++ speed : float
++ onScore : UnityEvent<int>
+- rb : Rigidbody2D
+- Start() : void
+	Get the Rigidbody2D component and assign it to rb
+	Call Restart
+- OnCollisionEnter2D(Collision2D) : void
+	If other is a brick,
+		Disable the other game object
+		Invoke onScore with 1
+- OnTriggerEnter2D(Collider2D) : void
+	If the other collider tag is "Killzone",
+		End the game via RoundManager
++ Stop() : void
+	Stop the ball's movement
+	Stop the ball's simulation
++ Restart() : void
+	Reset the ball position to the center of the screen
+	Simulate the ball's physics
+	Start the ball's movement in a random direction at speed
+
+Brick : MonoBehaviour, IRestart
++ Restart() : void
+	Enable the brick game object

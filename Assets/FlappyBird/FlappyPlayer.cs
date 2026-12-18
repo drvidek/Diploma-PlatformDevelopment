@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 /////// TEACHER! Do not implement the interface at first
 /// You will implement them later after we start writing the RoundManager
-public class FlappyPlayer : MonoBehaviour, IRestart
+public class FlappyPlayer : MonoBehaviour, IStop, IRestart
 {
     // How much force is applied when the player jumps
     [SerializeField] private float jumpPower = 3f;
@@ -32,6 +32,12 @@ public class FlappyPlayer : MonoBehaviour, IRestart
     }
 
     #region Exclude this until after we create the Interfaces
+    public void Stop()
+    {
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
+    }
+    
     public void Restart()
     {
         rb.simulated = true;
@@ -42,11 +48,6 @@ public class FlappyPlayer : MonoBehaviour, IRestart
     #region Exclude this until after we write the Singleton code
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // We could make this 'IStop' behaviour
-        // But since this event is the reason to stop, it's arguably clearer to put it here directly
-        rb.linearVelocity = Vector2.zero;
-        rb.simulated = false;
-
         // Trigger the end of the game through the RoundManager singleton
         RoundManager.Singleton.EndGame();
     }

@@ -2,20 +2,16 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-public class TouchInputManager : MonoBehaviour
+public class SingleTouchInputManager : MonoBehaviour
 {
     public InputActionAsset inputActionMap;
-
-    public UnityEvent<Vector2> onTouch;
-
+    public UnityEvent onTap;
     private InputAction actionPress;
-    private InputAction actionPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         actionPress = inputActionMap["Press"];
-        actionPosition = inputActionMap["Position"];
     }
 
     void OnEnable()
@@ -32,6 +28,8 @@ public class TouchInputManager : MonoBehaviour
 
     public void TouchPerformed(InputAction.CallbackContext context)
     {
-        onTouch.Invoke(actionPosition.ReadValue<Vector2>());
+        if (context.performed)
+            onTap.Invoke();
     }
+
 }
