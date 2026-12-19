@@ -1,0 +1,88 @@
+
+This project may go across two lessons.
+
+    //// PART ONE: SCENE SETUP + ABSTRACT CLASSES ////
+Create a new scene in the Mobile Games project, call it 'MatchThree'. Set the camera size to 10.
+
+Add our Canvas prefab, and add game objects with the RoundManager, ScoreKeeper, and ScreenInteractionController scripts attached.
+- Link them up like before
+- Ask if the learners considered or implemented a way to speed this process up
+
+Create an empty game object, make sure its position is at the origin (0, 0, 0)
+- Name it Grid
+- Attach the Grid component to it
+    - This will simplify tracking and snapping our game pieces on a grid
+
+Create the GamePiece script first. We will inherit from it to create specific types of game pieces in future.
+
+Next, we are going to write a GameGrid script to manage our grid and the pieces on it.
+
+GameGrid will:
+- Manage the grid layout and dimensions
+- Keep track of all game pieces on the grid with an internal 2D array
+- Handle adding, removing, and moving pieces both visually and internally
+- Provide utility functions for querying the grid (e.g., getting neighbors, checking for matches)
+
+In writing GameGrid, we want it to be a basis for any possible grid-based game we might create
+- We will create an abstract GameGrid class that can handle any type of game piece and grid logic
+- This will go with an abstract GamePiece class that represents any piece that can be placed on the grid
+- BUT! We need to tell each type of grid what type of game piece it will be managing
+
+Introduce the concept of Generics:
+- Similar to how a variable stands in for a specific value, a Generic stands in for many possible data types
+- Using generics allows us to write code that works with any data type, or constrained to specific types if needed
+- We've actually used generics before, in GetComponent and List
+    - Anything where a type is inside angle brackets, i.e. GetComponent<T> or List<T>
+    - It prevents us from needing specific classes like IntList or StringList
+    - Which namespace is List in again? Oh yeah, System.Collections.*Generic*!
+- Using generics here will let us write a GameGrid class to manage any type of GamePiece
+- It keeps our GameGrid class highly flexible
+- It saves us the effort of manually type-casting GamePiece to other pieces
+
+Write the abstract GameGrid class, discussing as you go how Generics will allow it to manage any type of GamePiece.
+
+
+    //// PART TWO: IMPLEMENTING MATCH THREE ////
+Now we can implement specific logic for our Match Three game by inheriting from our two abstract scripts.
+
+Write the Jewel script together.
+
+Create a 2D Sprite Square object and call it Jewel. 
+- Attach the Jewel script to it
+- Set the following Unity primitive sprites in the array (you may need to unhide the sprites in the asset picker)
+    0. Square
+    1. Circle
+    2. Square
+    3. Triangle
+    4. Hexagon
+    5. Capsule
+- Set whatever colours you like in the colour array
+- Demonstrate that the jewel automatically changes appearance in editor thanks to OnValidate
+
+Drag the object into the MatchThree folder in the Project window to create a prefab.
+
+Delete the prefab from the scene.
+
+Now, write JewelGrid, which inherits from GameGrid<Jewel> (implementing our generic).
+- Again, discuss how implementing the generic simplifies our programming needs
+- We don't need to manually cast GamePiece to Jewel (or any type) when interacting with the grid
+
+Attach JewelGrid to the same game object with the grid component
+- Assign the Jewel prefab
+- Connect the ScoreKeeper method to the onScore event
+
+Set the ScreenInteractionController up:
+- Only allow one interaction at a time
+- Connect both JewelGrid.TrySelectPiece and JewelGrid.UpdateSelectedPiece to the OnInteraction event
+
+This should give you a functional Match Three game.
+
+    //// PART THREE: EXTENSION ////
+Challenge the learners to extend the game with new features, such as:
+- Scoring system which gives more points for bigger combos
+- Pieces that fall or spawn in to fill empty spaces
+- Player can only swap neighbouring pieces
+- Special pieces which clear a row or all of one colour
+- Inherit from GameGrid and GamePiece to create a new grid game
+    - Chess, Checkers, etc
+    - Your own design
