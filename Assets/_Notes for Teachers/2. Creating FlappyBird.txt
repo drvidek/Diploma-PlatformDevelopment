@@ -3,10 +3,14 @@ This game may take up to 2 weeks.
 
 It lays a lot of important foundations and creates reusable scripts for our future games in this project.
 
+The relevant slides are in Week 2 (mobile game design) and Week 3 (interfaces and properties).
+
 
     //// PART ONE - PROJECT SETUP ////
 Create a new, Universal 2D project in Unity, named 'Mobile Games' or something similar.
 - All our mobile games but one will be 2D and made within this project.
+
+While the project is created, go through the Week 2 slides in full to explore early ideas of mobile game design and input handling.
 
 Create a new folder and call it 'FlappyBird'. Rename the default scene to FlappyBird and move it into the FlappyBird folder.
 

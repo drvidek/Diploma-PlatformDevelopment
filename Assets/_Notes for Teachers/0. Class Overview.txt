@@ -5,6 +5,7 @@
 - Optimising projects to work on lower-end devices
 - Introduce powerful new scripting concepts
 
+
 	/// Class Outline ///
 The lessons are approximately split between two terms. Term one is more programming-focused, where term two is more Editor focused.
 
@@ -29,10 +30,36 @@ In term two, the focus is on profiling, optimisation, and building for multiple 
 	- A small indoor scene
 - Optimising a game project
 
+Overall, the general flow of lessons looks like this:
+- Weeks 1-8 are focused on learning mobile development techniques
+- Weeks 9-10 are focused on ideating and designing their mobile project
+- Weeks 11-14 are focused on porting, profiling, and optimisation
+- Weeks 15 onward are focused on finalising their projects and assessments
+
+
+	/// Class Assessments ///
+There are four assessments in this class:
+1. Knowledge quiz
+2. Design document for a mobile game
+3. Prototype and finished product from the design document
+4. Porting a game to multiple platforms
+
+Learners must use the same game project for Assessment 2 and 3.
+
+Learners may use the game developed for Assessment 3 as their porting project for Assessment 4.
+
+
 	/// What Teachers Need To Prepare ///
 To teach this class, you will need the following:
 - Strong understanding of the new Input System
 - A mobile phone which can be used with Unity Remote
 	- St Leonards campus has nine Google Pixel phones for this class
 - C# language features Properties, Interfaces, and Conditional Compiling
-- Unity's Lighting, Occlusion culling, and Profiling features
+- Strong understanding of Unity's Lighting, Occlusion culling, and Profiling features
+
+
+	/// Materials which don't exist, but could ///
+- Visual helper for the Input Action Asset editor
+- Materials explaining the Singleton design pattern
+- Materials to help explain object pooling
+- Materials on generics

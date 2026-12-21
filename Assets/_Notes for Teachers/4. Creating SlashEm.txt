@@ -36,7 +36,7 @@ Drag the Enemy object into the SlashEm folder to create a prefab, and delete the
 
 Drag the EnemyController script into the scene, and assign the Enemy prefab to it.
 
-Play the game and let it run for a while. Demonstrate how the frame rate stays extremely high despite the increasing number of objects in the scene.
+Play the game and let it run for a while. Demonstrate how the frame rate stays extremely high despite the increasing number of objects moving in the scene.
 
 
     //// PART TWO: READING INPUTS ////
@@ -47,7 +47,9 @@ We're going to make this game compatible with multiple fingers
 
 Write the ScreenInteractionController script together.
 - Write the constructors one at a time, and the matching code in Update
-- Mention that we can use conditional compiling to make sure legacy code only executes in Editor
+
+Before implementing the legacy interactions, discuss that we want to make sure we only execute those in editor, not in production
+- Go to the Week 4 slides to discuss the different ways we can check and respond to different platforms and execution contexts
 
 Now, any script can subscribe to interactions through the ScreenInteractionController, and read/track them as needed
 

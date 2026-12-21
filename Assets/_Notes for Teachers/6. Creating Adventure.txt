@@ -1,0 +1,82 @@
+
+This project is designed to demonstrate how to use touch inputs to control a camera and a character in a 3D environment.
+
+It also teaches how to read and interpret different types of touch inputs through code.
+
+
+    //// PART ONE: SCENE SETUP ////
+Create a new, 3D project in Unity, call it Mobile3DAdventure
+- It is faster and easier to start with a new 3D project than try to add 3D into an existing 2D project
+- It also comes with the AI Navigation package pre-installed
+
+Copy the 'ScreenInteractionController' script from the 2D project into this new 3D project.
+
+Add a plane to the scene.
+- Scale it up 2x2
+- Attach a NavMeshSurface component to the plane
+- Set the object collection to Current Object Hierarchy
+- Bake the NavMesh by clicking 'Bake' on the NavMeshSurface component
+
+Add a 3D Capsule to the scene, name it 'Character'.
+- Attach a NavMeshAgent component to the Capsule
+- Position it above the plane so it doesn't intersect with it
+- Increase the angular speed
+- Add a child Capsule object, remove the collider, scale rotate and position to resemble a nose on the front of the main Capsule
+
+Drag the ScreenInteractionController script into the hierarchy to create a new GameObject with it attached.
+- Allow 2 touches
+
+Quickly write the 'Follow' script together. Create an empty game object in the hierarchy called 'CameraPivot'
+- Attach the 'Follow' script to it.
+- Assign the character object to the Follow script's target field
+- Attach the MainCamera as a child object
+    - Set its local position to (0, 0, -10)
+    - Set its local rotation to (0, 0, 0)
+- We will rotate this pivot object only, not the camera itself
+- The camera's z position will control the zoom/closeness of the camera
+
+
+    //// PART TWO: TRANSLATION ////
+Since our ScreenInteractionController just reads touch inputs from the screen, we need to write a layer to translate this into different types of touch
+
+We will write three different translation layers:
+- One for detecting a tap
+- One for detecting hold and drag
+- One for detecting pinch gestures
+
+First, write the InteractionToTap script. Attach this to the ScreenInteractionController GameObject in the hierarchy
+- Connect the InteractionToTap.QueueInteraction method to the ScreenInteractionController.onInteraction event
+
+Write the TapToWorld script to go with it. Attach this to the character in the scene.
+- Connect the TapToWorld.PerformTap method to the InteractionToTap.onTap event
+- Connect the dynamic NavMeshAgent.destination to the TapToWorld.onTap event on the character
+
+Demonstrate that the character will move to a tapped destination, but if you hold too long or drag too far, it will not respond.
+
+Next, we will write a script to listen for a hold and drag gesture. Write the InteractionToDrag script.
+- Attach this to the ScreenInteractionController GameObject in the hierarchy
+- Connect the InteractionToDrag.QueueInteraction method to the ScreenInteractionController.onInteraction event
+
+Then, write the DragToRotate script.
+- Attach this to the CameraPivot object in the hierarchy
+- Connect the DragToRotate.Rotate method to the InteractionToDrag.onDrag event
+
+Demonstrate that we can separately drag and tap on the screen to perform different controls.
+
+Finally, write the InteractionToPinch script.
+- Attach this to the ScreenInteractionController GameObject in the hierarchy
+- Connect the InteractionToPinch.QueueInteraction method to the ScreenInteractionController.onInteraction event
+
+Then, write the PinchToZoom script.
+- Attach this to the MainCamera object in the hierarchy
+- Connect the PinchToZoom.ZoomFrom method to the InteractionToPinch.onPinch event
+
+Demonstrate that we can pinch to zoom the camera in and out independently of dragging and tapping.
+- None of the controls affect the others
+
+
+    //// PART THREE: CONCLUSION ////
+With this, learners should have all the tools they need in order to develop their mobile game, whether 2D or 3D.
+
+If there is time remaining (approximately 1 hour) go through the Week 7 slides in full.
+- Otherwise, do this next lesson, and have the learners start ideating and brainstorming their mobile game design for Assessment 2 and 3.

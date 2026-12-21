@@ -5,7 +5,9 @@ This is a one-off project to help refresh existing knowledge of the Unity Input 
     //// PART ONE: SETUP + PROJECT-WIDE INPUT ////
 Create a new, Universal 3D project.
 
-When it loads, demonstrate that all new Unity projects have the Input System package installed, and an input action asset ready to go.
+While it loads, go through the Week 1 slides to review the basics programming in Unity. You may also wish to explore the assessments, etc.
+
+When the project loads, demonstrate that all new Unity projects have the Input System package installed, and an input action asset ready to go.
 
 By default, this asset is assigned as the Project-Wide input action map, meaning we can access it like a singleton in code. 
 - We will use this approach first to remember how to read Input Actions in code

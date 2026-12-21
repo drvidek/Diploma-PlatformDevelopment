@@ -77,6 +77,7 @@ Set the ScreenInteractionController up:
 
 This should give you a functional Match Three game.
 
+
     //// PART THREE: EXTENSION ////
 Challenge the learners to extend the game with new features, such as:
 - Scoring system which gives more points for bigger combos
