@@ -1,0 +1,68 @@
+
+This project is designed to take our learnings from the big city and apply them to a smaller scene.
+
+Use the same project and create a new scene in it.
+
+
+    //// PART ONE: SCENE SETUP + CAMERA CONTROLLER ////
+Create a new scene 'Indoor Scene'.
+
+Create a ProBuilder cube, approximately 6x5x6
+- Select all the faces and choose 'Flip Face Normals' to create an indoor room with walls facing inward
+- Use the cut tool to cut a square hole out of one wall, acting as a window
+- Cut a perpendicular wall approximately in half, and extrude one half with a negative value to create an L-shaped room
+
+Add two cubes and scale them approximately to represent a table and chair, placing them within the window
+
+Use ProBuilder to create a standing lamp for the corner of the room
+- Add an upward facing Spot light to the lamp
+    - Set to baked
+    - Widen the angle to cover more of the room
+
+Mark all the objects as Static and bake the lighting (this should bake very quickly as a small scene).
+
+Discuss how the room looks with just standard directional lighting
+- Surfaces are lit based on their normals, not how close their are to light or windows
+- No real shadows due to wide, bright light bouncing around so much
+
+We can use area light to better simulate light coming through the window
+- Disable the directional light
+- Add a Light > Area Light to the scene
+- Position it just outside the window, facing into the room
+- Adjust the size to be slightly larger than the window (using orthographic view helps here)
+- Set the colour to a warm white or sunlight colour
+
+Bake the lighting again to demonstrate how much nicer the lighting looks already
+- Softer shadows on objects
+- The room is darker down the hall away from the window
+
+To improve the lighting in crevices and corners, enable Ambient Occlusion in the lighting settings and rebake.
+
+Add a 3D Capsule to the scene, and make sure it has the SimpleLit material assigned.
+
+Challenge the learners to add a Light Probe group into the scene like we did with the streetlamps
+- This probe group can exist directly in the scene, not attached to any one game object
+- Moving the capsule around the scene should reflect how close/far from the window it is
+
+
+    //// PART THREE: REFLECTION PROBES ////
+Now we will create a basic mirror
+- Add a ProBuilder sprite to the scene, approximately 2.5x2, against one of the walls
+- Create and assign a mirror material using URP Complex Lit, with smoothness of 1 and metallic of 1
+- By default, this will only reflect the skybox
+    - We can use something called a reflection probe to more accurately reflect the scene
+
+Add a Light > Reflection Probe to the scene
+- Click the first edit button to resize the probe to cover the full room and a bit extra
+- Click the second edit button to reposition the probe's centre and place it behind the mirror
+- Enable Box Projection 
+- Increase the resolution as desired (512 is a good middleground)
+- Click Bake at the bottom
+
+Demonstrate that we now have a reasonable reflection in the mirror
+- Unfortunately no real-time reflections are happening, because it was baked
+- Realtime reflections are possible but very expensive at runtime
+- Reflection probes are really designed for objects which don't need perfect reflections
+- But this is a cheeky implementation that works well as a typical mirror here
+
+With this, learners should have everything they need to know about optimising rendering in-engine in Unity.

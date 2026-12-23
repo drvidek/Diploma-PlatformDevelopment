@@ -1,0 +1,32 @@
+
+This lesson is quite different from previous lessons. You will not be making a new project with the learners.
+
+Most of this lesson is lecture based, with some discussion, followed by a practical task where learners need to bring a project of their own.
+
+Have the learners open a project of their own choice, it should be a fairly complete/mid-sized project
+- A previous/current group assessment (e.g. from Game Design)
+- A personal project
+
+Go through all of slides:
+    6. Porting & Multiplatform
+    7. Profiling and Optimisation
+
+Learners will then be guided through doing the following:
+- Profile their own project using the Profiler
+- Write down initial profiling results:
+    - Average FPS
+    - CPU Usage
+    - Memory Usage
+    - Any spikes or noticeable issues
+- Explore their profiling results in more detail:
+    - Look at the CPU Usage breakdown
+    - Look at the Memory Usage breakdown
+    - Identify any spikes or unusual patterns
+- Identify which scripts or processes are the most intensive
+- Use the techniques from the lecture to optimise their scripts where possible
+    - Record each change and how it improves the results
+- Repeat the profiling process after done optimisation to identify improvements
+
+Even if the optimisations do not lead to significant improvements, encourage the learners to identify and implement them anyway.
+
+Spend the lesson taking time with each learner to discuss their progress and identify other opportunities for programming optimisations.
