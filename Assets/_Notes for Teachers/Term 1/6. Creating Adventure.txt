@@ -3,6 +3,9 @@ This project is designed to demonstrate how to use touch inputs to control a cam
 
 It also teaches how to read and interpret different types of touch inputs through code.
 
+You will need slides:
+    5. Mobile Game Market
+
 
     //// PART ONE: SCENE SETUP ////
 Create a new, 3D project in Unity, call it Mobile3DAdventure
@@ -78,5 +81,5 @@ Demonstrate that we can pinch to zoom the camera in and out independently of dra
     //// PART THREE: CONCLUSION ////
 With this, learners should have all the tools they need in order to develop their mobile game, whether 2D or 3D.
 
-If there is time remaining (approximately 1 hour) go through the Week 7 slides in full.
+If there is time remaining (approximately 1 hour) go through the 5. Mobile Game Market slides in full.
 - Otherwise, do this next lesson, and have the learners start ideating and brainstorming their mobile game design for Assessment 2 and 3.

@@ -1,5 +1,9 @@
 
-This project may go across two lessons.
+This project should take approximately one lesson to complete.
+
+You will need slides:
+    4. What Platform
+
 
     //// PART ONE: SCENE + SCRIPT SETUP ////
 Create a new scene in the Mobile Games project, call it 'SlashEm'. Make the camera size a bit bigger (e.g. 6)
@@ -49,7 +53,7 @@ Write the ScreenInteractionController script together.
 - Write the constructors one at a time, and the matching code in Update
 
 Before implementing the legacy interactions, discuss that we want to make sure we only execute those in editor, not in production
-- Go to the Week 4 slides to discuss the different ways we can check and respond to different platforms and execution contexts
+- Go to slides 4. What Platform and cover them in full
 
 Now, any script can subscribe to interactions through the ScreenInteractionController, and read/track them as needed
 

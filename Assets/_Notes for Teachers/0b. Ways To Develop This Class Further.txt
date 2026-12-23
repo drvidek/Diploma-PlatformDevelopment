@@ -1,0 +1,24 @@
+
+The following are suggestions on ways to build upon the content and skills taught in this class.
+
+Teachers delivering this class are welcome to add to and expand the materials and topics covered as they see fit, or as new developments become available.
+
+When adding new materials, making new suggestions, or updating existing content, please ensure that the "LAST UPDATED" date is also updated accordingly.
+
+
+LAST UPDATED: January 2027
+
+	/// Materials which don't exist, but could ///
+- Visual aid for Input Action Asset editor sections
+- Materials explaining Singleton design pattern
+- Materials to help explain object pooling
+- Materials on C# generics
+- A large, unoptimised project, or unoptimised scripts
+
+
+	/// Topics not yet covered ///
+- LOD techniques and materials
+- Advanced lighting techniques (e.g., baked GI, reflection probes)
+- Shader optimization
+- Mesh optimization beyond ProBuilder
+- Advanced occlusion culling strategies

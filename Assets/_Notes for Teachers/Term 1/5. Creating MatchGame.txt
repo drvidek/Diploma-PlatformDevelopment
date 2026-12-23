@@ -1,5 +1,6 @@
 
-This project may go across two lessons.
+This may take more than one lesson to complete, depending on how quickly the learners grasp the abstract scripts and their implementation.
+
 
     //// PART ONE: SCENE SETUP + ABSTRACT CLASSES ////
 Create a new scene in the Mobile Games project, call it 'MatchThree'. Set the camera size to 10.

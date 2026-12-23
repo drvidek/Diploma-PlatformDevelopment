@@ -56,10 +56,4 @@ To teach this class, you will need the following:
 	- St Leonards campus has nine Google Pixel phones for this class
 - C# language features Properties, Interfaces, and Conditional Compiling
 - Strong understanding of Unity's Lighting, Occlusion culling, and Profiling features
-
-
-	/// Materials which don't exist, but could ///
-- Visual helper for the Input Action Asset editor
-- Materials explaining the Singleton design pattern
-- Materials to help explain object pooling
-- Materials on generics
+- Moderate ProBuilder skills

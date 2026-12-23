@@ -1,16 +1,18 @@
 
-This game may take up to 2 weeks.
+This game may take more than one lesson.
 
 It lays a lot of important foundations and creates reusable scripts for our future games in this project.
 
-The relevant slides are in Week 2 (mobile game design) and Week 3 (interfaces and properties).
+You will need slides:
+    2. Mobile Intro
+    3. Interfaces & Properties
 
 
     //// PART ONE - PROJECT SETUP ////
 Create a new, Universal 2D project in Unity, named 'Mobile Games' or something similar.
 - All our mobile games but one will be 2D and made within this project.
 
-While the project is created, go through the Week 2 slides in full to explore early ideas of mobile game design and input handling.
+While the project is created, go through the 2. Mobile Intro slides in full to explore early ideas of mobile game design and input handling.
 
 Create a new folder and call it 'FlappyBird'. Rename the default scene to FlappyBird and move it into the FlappyBird folder.
 
@@ -98,7 +100,8 @@ Now, we need to create a system that will trigger a game over when the player hi
 
     //// PART THREE - ROUND MANAGEMENT ////
 This part introduces three new C# concepts - interfaces, properties, and singletons.
-- You will need to take this part more slowly.
+- You will need to take this part more slowly
+- This part uses all the slides from 3. Interfaces and Properties.
 
 Discuss how now we need a way to control the state of the game round, and how game objects need to respond
 - We will approach this in two ways:
@@ -109,7 +112,8 @@ First, discuss how our game objects need to respond to changes in the round stat
 - Some things need to stop, some things need to restart, some need both
 - But the needs of each 'stop' and 'restart' are very different
 - So classic inheritance and polymorphism isn't the best approach here
-- Go to the slides and cover Bob & Interfaces (7 slides total)
+
+Go to the 3. Interfaces and Properties slides and cover up to 'Using Interfaces In Practice' (8 slides).
 
 Inside of Shared > Scripts, create a new 'Interfaces' folder.
 
@@ -118,11 +122,13 @@ Create the two scripts IStop and IRestart. Implement the interfaces in FlappyPla
 Now we'll write a script to act as a central source of whether gameplay/the 'round' is active
 - Create the RoundManager script inside Shared > Scripts
 - Ignore the singleton stuff for the moment!
-- First, discuss how we want to control who gets to read and write the 'round active' value
-    - Go to the slides and cover Properties (5 slides total, to the end)
-- Write the Start, NewGame, and EndGame methods for RoundManager
+- Discuss how we want to control who gets to read and write the 'round active' value
 
-Now discuss how, in order to interact with RoundManager, other scripts need a reference to it
+Go back to the slides and cover the Properties content (all remaining slides).
+
+Write the Start, NewGame, and EndGame methods for RoundManager.
+
+Now discuss how, in order to interact with RoundManager, other scripts need a reference to it.
 - We could manually assign a reference to RoundManager in each component?
     - This is tedious and error-prone
 - We could use the .FindAnyObjectByType<>() function?

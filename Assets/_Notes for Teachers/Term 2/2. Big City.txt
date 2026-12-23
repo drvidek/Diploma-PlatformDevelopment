@@ -1,0 +1,255 @@
+
+This project is designed to teach the fundamentals of optimising rendering in big scenes, specifically:
+- Occlusion culling
+- Lighting
+
+It will likely take at least 2 lessons.
+
+You will need slides:
+    8. Occlusion Culling
+    9. Lighting
+
+
+    //// PART ONE: SCENE SETUP + CAMERA CONTROLLER ////
+Create a new Universal 3D project, name it 'Big City'. Have learners install ProBuilder.
+
+Add a plane to the scene, scale it up to 15 on all axes.
+
+Start the slides 7. Occlusion Culling, up to the 'Using ProBuilder' slide. Per the slide, make:
+- Four buildings of various sizes
+    - 6x6m base at minimum
+    - think ‘house, apartment block, shopping centre, skyscraper’
+- A tree
+- A streetlight
+    - We will add a light to this later
+
+Then, allow 2-3 minutes to paint the objects' faces:
+- Open the Vertex Color Editor (Tools > ProBuilder > Editors > Open Vertex Color Editor)
+- Enter ProBuilder mode, switch to Face mode, and select the desired faces
+- In the Vertex Color Editor, click 'Apply' next to the desired colour to apply it to those faces
+
+Create prefabs of those six objects. Then give the class 10 minutes to create a large, clustered city environment:
+- Our goal is to create areas where large buildings will block other objects visually
+- It does not need to be precise or spaced perfectly, nor "make sense" geographically
+- Get a good cross-mix of smaller and larger objects
+
+Next, write the InputReader script, as a translation layer for a PlayerInput component. Then, write the CameraFlyover script together.
+
+Attach a PlayerInput component to the main camera, and both the scripts we just wrote.
+- The PlayerInput component should use the default InputSystem_Actions asset, and use 'SendMessages' (these should be defaults)
+- Attach the CameraFlyover dynamic properties to the matching InputReader UnityEvents
+- Open the InputSystem_Actions asset to apply the 'Press and Release' interaction to both Jump and Crouch
+
+Press play and demonstrate the flyover working.
+
+In the game view, have the learners click the Stats button, and direct them to the Tris and Verts
+- Demonstrate how the Tris and Verts change as the camera moves through the city
+- Looking away from the city, they are extremely low - this makes sense because nothing is onscreen
+- This demonstrates how Unity only renders what is visible to the camera, helping with performance
+- But if you look at the whole city from the edge, the numbers are pretty consistent
+    - Even if we block the camera with a skyscraper, the Tris and Verts remain consistent
+
+
+    //// PART TWO: OCCLUSION CULLING ////
+Go back to the slides 7. to discuss Culling and Occlusion Culling (all remaining slides).
+
+Return to the project, and show the 'Static' toggle on a GameObject to the class
+- Explain that marking objects as Static means they will not move during gameplay
+- This helps Unity pre-calculate things like navigation, lighting, and occlusion culling
+- Click the Static dropdown to demonstrate there are many different types of Static flags available
+- Tick the Static box on all the prefabs (this will update them in the scene)
+    - Streetlights and Trees, click the dropdown and disable Occluder Static
+    - They are too small to occlude other objects, so we can exclude them from that calculation
+
+Next, go to Window > Rendering > Occlusion Culling to open the Occlusion Culling window.
+- Explain the three tabs in the Occlusion Culling window:
+    - Object tab: Shows all the objects marked as Static and their occlusion settings
+    - Bake tab: Allows you to bake the occlusion data for the scene
+    - Visualization tab: Lets you see which objects are being occluded through the scene view
+
+Go to the Bake tab and explain the settings:
+    - Smallest Occluder: The minimum size an object must be to be considered an occluder
+        - i.e. the smallest building, squared
+    - Smallest Hole: The minimum size of a hole through which the camera can see objects behind it
+        - i.e. the smallest gap between buildings
+    - Backface Threshold: The minimum angle at which a surface is considered for occlusion
+        - i.e. surfaces facing away from the camera are less likely to occlude other objects
+
+The default numbers for these settings are usually sufficient for most scenes but we can edit them if needed.
+
+Bake the Occlusion data by clicking the 'Bake' button in the Bake tab.
+- Emphasise that, like a NavMeshSurface, we must bake this anytime we change the scene
+    - Otherwise the camera won't cull correctly, including culling objects which should be visible
+
+Play the scene again and demonstrate how the Tris and Verts change depending on what is actually visible.
+- Go to the Visualization tab to see this live in the scene view
+
+There is another way to cull objects in Unity, which is to set a camera's layer culling distance:
+- This uses physics layers to make some objects only render at a certain distance
+- Declare a float array with 32 elements, representing the 32 physics layers in Unity
+    - Each float represents how many units away objects on the layer can get from the camera before being culled
+    - Leaving a value of 0 means the layer will use the default far clipping distance of the camera
+- This is effective at culling smaller objects that would be barely visible at a distance
+
+Use ProBuilder to make a simple collectible object like a coin or gem
+- Create a new physics layer called "Collectible", assign it to the object
+
+Drag this object into the Project window to create a prefab.
+- Add many around the scene, especially in long straight lines and big distances
+
+Write the CameraDistanceCull script together. Attach it to the main camera.
+- Add a LayerDistance for the Collectible layer, using a distance of 20-30
+
+Play the scene and demonstrate how distant collectibles are culled even if they are within the camera's view.
+
+
+    //// PART THREE: LIGHTING ////
+Now we've learned about managing what gets rendered, let's explore how to light it.
+
+Go through slides 8. Lighting in full.
+
+Come back to our city scene. Set the Directional Light in the scene as a Mixed light, and make sure it has shadows enabled.
+
+Open the Lighting window. Demonstrate the different tabs available, but we are focusing on Scene and Environment:
+- Scene tab: configure lighting settings specific to the current scene
+    - lighting settings are a scriptable object asset
+    - scenes can share a lighting settings asset or have their own unique asset
+- Environment tab: configure environment lighting settings native to the scene and not from any specific light source
+    - here we can change settings like the skybox, ambient light, and reflections
+
+Go to the Scene tab and click the 'New' button to generate a new Lighting Settings asset, name it Big City
+- We aren't going to touch the Realtime Illumination settings
+- Mixed Lighting settings we can leave as-is
+    - Baked Global Illumination is what enables Baked and Mixed lights to work
+        - Disabling this will cause them all to behave like Realtime lights
+    - Lighting Mode is how to calculate shadows for Baked and Mixed lights
+        - Generally speaking, the order of quality/performance high to low is Shadowmask, Baked Indirect, then Subtractive
+
+The Lightmapping settings are where the real meat of the lighting settings are.
+
+Learners can review the Unity Manual as linked in the Moodle for specifics on all the settings, but here are the important ones: 
+- We always want Lightmapper to be Progressive GPU for faster baking
+    - Only choose CPU on machines with bad/integrated graphics cards
+- Samples relate to how many rays are cast per texel to calculate lighting
+    - Higher sample counts result in more accurate and less noisy lighting but increase bake times
+- Max Bounces determines how many times light can bounce off surfaces in the scene
+    - Higher values result in more realistic lighting but increase bake times
+- Lightmap Resolution determines the texel density of the baked lightmaps
+    - Higher resolutions result in more detailed lighting but exponentially increase bake times and memory usage
+- Max Lightmap Size will control how large the resulting textures are
+- Ambient Occlusion can help correct shadows in corners and crevices where light might not reach directly
+- Lightmap Compression can reduce the memory footprint of the baked lightmaps
+
+Have the learners reduce the Lightmap Resolution setting to 10 texels. This will help our lights bake much faster.
+- In production, it would be wise to have two lightmap settings
+    - One for faster iteration during development (lower resolution)
+    - One for final production builds (higher resolution)
+
+Select the prefabs, and in their Mesh Renderers, under lighting, enable 'Static Shadow Caster'.
+
+Click 'Generate Lighting' and wait for the baking process to complete.
+- Demonstrate where the progress bar can be found
+- Click on the 'Baked Lightmaps' tab to view the individual baked maps
+- Point out the colours coming from the vertex-painted faces on the objects reflecting light
+
+Now, we will add additional lights to our scene via the streetlamps:
+- Open the prefab asset, and create a new Light > Spot as a child object
+- Rotate the light to point downwards
+- Set the mode to Baked
+- Increase the inner/outer angle to maximum
+- Adjust the intensity, range, and colour as desired
+
+Return to the scene, and give learners a few minutes to add some streetlights to the scene if they need to.
+
+Bake the lighting once again to preview the changes - it's hard to see them while the 'sun' is lit.
+
+Demonstrate that disabling the directional light removes the dynamic lighting, but its baked lighting remains (e.g. reflected between buildings)
+- Similarly, if we disable a streetlamp, its baked light will remain
+
+We must bake again if we want to remove any previously baked lighting.
+- Disable the directional light, and bake again to demonstrate the lamp lights properly
+
+
+    //// PART FOUR: LIGHT PROBES FOR DYNAMIC OBJECTS ////
+Now, add a 3D Capsule to the scene. Move it around manually to demonstrate that none of the lamp lights affect it.
+- This is because the capsule is a dynamic object and is not affected by baked lighting
+- In order to transfer the baked lighting, we can use Light Probes
+
+Enter the streetlamp prefab, and add a Light Probe Group as a child object
+- Click the 'Edit Probes' button in the scene tools to enter edit mode
+- The probes should default to a cube-like shape - select one "face" of the cube by holding Shift and clicking the probes
+- Using the light probe tool, click Duplicate Selected, then move the duplicated probes along the axis of the face
+    - i.e. if the front facing probes were selected, move the duplicates +2 along the Z axis
+- Repeat this process for the other faces of the cube to cover the entire area around the lamp with light probes
+    - You may need to do this more than once to fully cover the lit area of the lamp
+    - Probes should be evenly distributed
+    - Delete any probes outsight the light
+
+Now we can return to the scene and bake the lighting once more.
+- Note the increased bake time - this makes sense because more information is being calculated
+- Create a new material from URP/SimpleLit or URP/ComplexLit and assign it to the capsule
+- Now, move the capsule around and observe how it now receives the lighting from both lamps and the sun
+
+
+    //// PART FIVE: INDOOR SCENE ////
+Lighting indoor scenes is different to outdoor scenes and it's worth exploring it using the new techniques we have.
+
+Create a new scene, call it 'Indoor Scene'.
+
+Create a ProBuilder cube, approximately 6x5x6
+- Select all the faces and choose 'Flip Face Normals' to create an indoor room with walls facing inward
+- Use the cut tool to cut a square hole out of one wall, acting as a window
+- Cut a perpendicular wall approximately in half, and extrude one half with a negative value to create an L-shaped room
+
+Add two cubes and scale them approximately to represent a table and chair, placing them within the window
+
+Use ProBuilder to create a standing lamp for the corner of the room
+- Add an upward facing Spot light to the lamp
+    - Set to baked
+    - Widen the angle to cover more of the room
+
+Mark all the objects as Static and bake the lighting (this should bake very quickly as a small scene).
+
+Discuss how the room looks with just standard directional lighting
+- Surfaces are lit based on their normals, not how close their are to light or windows
+- No real shadows due to wide, bright light bouncing around so much
+
+We can use area light to better simulate light coming through the window
+- Disable the directional light
+- Add a Light > Area Light to the scene
+- Position it just outside the window, facing into the room
+- Adjust the size to be slightly larger than the window (using orthographic view helps here)
+- Set the colour to a warm white or sunlight colour
+
+Bake the lighting again to demonstrate how much nicer the lighting looks already
+- Softer shadows on objects
+- The room is darker down the hall away from the window
+
+To improve the lighting in crevices and corners, enable Ambient Occlusion in the lighting settings and rebake.
+
+Add a 3D Capsule to the scene, and make sure it has the SimpleLit material assigned.
+
+Challenge the learners to add a Light Probe group into the scene like we did with the streetlamps
+- This probe group can exist directly in the scene, not attached to any one game object
+- Moving the capsule around the scene should reflect how close/far from the window it is
+
+Now we will create a basic mirror
+- Add a ProBuilder sprite on one of the walls, approximately 0.5x2x1, acting as a mirror
+- Create and assign a mirror material using URP Complex Lit, with smoothness of 1 and metallic of 1
+- By default, this will only reflect the skybox
+    - We can use something called a reflection probe to more accurately reflect the scene
+
+Add a Light > Reflection Probe to the scene
+- Click the first edit button to resize the probe to cover the full room and a bit extra
+- Click the second edit button to reposition the probe's centre and place it behind the mirror
+- Enable Box Projection 
+- Increase the resolution as desired (512 is a good middleground)
+- Click Bake at the bottom
+
+Demonstrate that we now have a reasonable reflection in the mirror
+- Unfortunately no real-time reflections are happening, because it was baked
+- Realtime reflections are possible but very expensive at runtime
+- Reflection probes are really designed for objects which don't need perfect reflections
+- But this is a cheeky implementation that works well as a typical mirror here
+
+With this, learners should have everything they need to know about optimising rendering in-engine in Unity.
